@@ -23,7 +23,7 @@ jobs:
           echo "Timestamp: ${{ github.event.client_payload.timestamp }}"
           echo "Change Number: ${{ github.event.client_payload.change_number }}"
           if [ -n "${{ github.event.client_payload.link }}" ]; then
-            echo "Split.io Link: ${{ github.event.client_payload.link }}"
+            echo "Harness FME Link: ${{ github.event.client_payload.link }}"
           fi
           echo "================================================"
 

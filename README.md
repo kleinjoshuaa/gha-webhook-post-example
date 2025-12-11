@@ -1,12 +1,12 @@
 # Feature Flag Webhook → GitHub Actions Demo
 
-A webhook receiver service that listens for Split.io feature flag changes and triggers GitHub Actions workflows. Perfect for demonstrating how feature flag changes can automatically trigger CI/CD pipelines, deployments, tests, and other automated workflows.
+A webhook receiver service that listens for Harness FME feature flag changes and triggers GitHub Actions workflows. Perfect for demonstrating how feature flag changes can automatically trigger CI/CD pipelines, deployments, tests, and other automated workflows.
 
 ## Overview
 
 This project demonstrates how to integrate feature flag management with GitHub Actions:
 
-1. **Split.io** (or any feature flag service) sends a webhook when a flag changes
+1. **Harness FME**  sends a webhook when a flag changes
 2. **This webhook receiver** processes the payload
 3. **GitHub Actions workflow** is triggered automatically
 4. **Workflow runs** your tests, deployments, or any custom automation
@@ -24,7 +24,7 @@ gh-post/
 │   ├── feature-flag-deploy.yml         # Main demo workflow
 │   └── test-dispatch.yml               # Simple test workflow
 ├── examples/
-│   ├── webhook-payload.json            # Sample Split.io payload
+│   ├── webhook-payload.json            # Sample Harness FME payload
 │   └── test-webhook.sh                 # Local testing script
 ├── package.json
 ├── .env.example
@@ -132,7 +132,7 @@ Go to your GitHub repository → Actions tab. You should see a new workflow run 
 
 ### Exposing Locally with Ngrok
 
-To receive webhooks from Split.io (or any external service), you need to expose your local server:
+To receive webhooks from Harness FME, you need to expose your local server:
 
 #### 1. Install Ngrok
 
@@ -158,19 +158,17 @@ Forwarding  https://abc123def456.ngrok.io -> http://localhost:3000
 
 Copy the `https://` URL (e.g., `https://abc123def456.ngrok.io`)
 
-#### 4. Configure Split.io Webhook
+#### 4. Configure Harness FME Webhook
 
-1. Go to your Split.io workspace
-2. Navigate to Admin Settings → Integrations → Webhooks
-3. Add a new webhook:
+1. Go to your Harness FME project
+2. Navigate to FNE Settings → Integrations → Webhooks
+3. Add a new Audit Log Webhook
    - **URL**: `https://abc123def456.ngrok.io/webhook`
-   - **Event Type**: Feature flag changed
-   - **Method**: POST
-   - **Content-Type**: application/json
+
 
 #### 5. Test with Real Feature Flag Changes
 
-1. Go to your Split.io dashboard
+1. Go to your Harness FME dashboard
 2. Make a change to any feature flag (enable/disable, change targeting, etc.)
 3. Watch your server logs for the incoming webhook
 4. Check GitHub Actions for the triggered workflow
@@ -180,7 +178,7 @@ Copy the `https://` URL (e.g., `https://abc123def456.ngrok.io`)
 ### Webhook Flow
 
 ```
-Split.io Feature Flag Change
+Harness FME Feature Flag Change
         ↓
    (HTTP POST)
         ↓
@@ -197,7 +195,7 @@ Runs Tests/Deployments/Etc.
 
 ### Payload Transformation
 
-**Split.io sends:**
+**Harness FME sends:**
 ```json
 {
   "name": "new-checkout-flow",
@@ -317,7 +315,7 @@ To add HMAC signature verification:
 
 - Make sure ngrok is running while testing
 - The URL changes each time you restart ngrok (use a static domain with paid plan)
-- Verify the webhook URL in Split.io matches your current ngrok URL
+- Verify the webhook URL in Harness matches your current ngrok URL
 
 ## Production Deployment
 

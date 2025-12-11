@@ -12,7 +12,8 @@
     "webhook",
     "github-actions",
     "feature-flags",
-    "split.io"
+    "split.io",
+    "harness-fme"
   ],
   "author": "",
   "license": "ISC",

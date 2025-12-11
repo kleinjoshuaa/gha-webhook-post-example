@@ -5,7 +5,7 @@
   "time": 1702308840,
   "definition": "{\"treatments\":[{\"name\":\"on\",\"description\":\"\"},{\"name\":\"off\",\"description\":\"\"}],\"defaultTreatment\":\"off\",\"baselineTreatment\":\"off\",\"trafficTypeName\":\"user\",\"killed\":false,\"changeNumber\":1234,\"algo\":2}",
   "description": "Enabled new checkout flow in production environment",
-  "link": "https://app.split.io/org/workspace/splits/new-checkout-flow",
+  "link": "https://app.harness.io/org/workspace/splits/new-checkout-flow",
   "environmentName": "production",
   "editor": "developer@example.com",
   "schemaVersion": 1,
