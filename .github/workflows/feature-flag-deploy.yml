@@ -1,0 +1,52 @@
+name: Feature Flag Deploy
+
+on:
+  repository_dispatch:
+    types: [feature-flag-changed]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Display feature flag change
+        run: |
+          echo "================================================"
+          echo "Feature Flag Change Detected!"
+          echo "================================================"
+          echo "Flag Name: ${{ github.event.client_payload.flag_name }}"
+          echo "Environment: ${{ github.event.client_payload.environment }}"
+          echo "Description: ${{ github.event.client_payload.description }}"
+          echo "Changed By: ${{ github.event.client_payload.editor }}"
+          echo "Timestamp: ${{ github.event.client_payload.timestamp }}"
+          echo "Change Number: ${{ github.event.client_payload.change_number }}"
+          if [ -n "${{ github.event.client_payload.link }}" ]; then
+            echo "Split.io Link: ${{ github.event.client_payload.link }}"
+          fi
+          echo "================================================"
+
+      - name: Run tests
+        run: |
+          echo "Running test suite for ${{ github.event.client_payload.flag_name }}..."
+          echo "Environment: ${{ github.event.client_payload.environment }}"
+          # Simulate running tests
+          sleep 2
+          echo "✓ All tests passed!"
+
+      - name: Deploy changes
+        run: |
+          echo "Deploying changes for flag: ${{ github.event.client_payload.flag_name }}"
+          echo "Target environment: ${{ github.event.client_payload.environment }}"
+          # Simulate deployment
+          sleep 1
+          echo "✓ Deployment complete!"
+
+      - name: Notify completion
+        run: |
+          echo "================================================"
+          echo "Workflow completed successfully!"
+          echo "Flag '${{ github.event.client_payload.flag_name }}' has been processed."
+          echo "Changed by: ${{ github.event.client_payload.editor }}"
+          echo "================================================"
